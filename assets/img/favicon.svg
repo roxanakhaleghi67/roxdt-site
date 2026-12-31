@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="RoxDT">
+  <defs>
+    <linearGradient id="roxGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1746D1"/>
+      <stop offset="1" stop-color="#7136C9"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0b1020"/>
+  <g transform="translate(32 30) scale(0.345) translate(-60 -60)" fill="none" stroke="url(#roxGradient)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 18 C43 43 29 53 14 60"/>
+    <path d="M60 18 C77 43 91 53 106 60"/>
+    <path d="M14 60 C31 69 44 82 60 102"/>
+    <path d="M106 60 C89 69 76 82 60 102"/>
+    <circle cx="60" cy="10" r="11" fill="#3A63E0" stroke="none"/>
+    <circle cx="8" cy="60" r="11" fill="#3A63E0" stroke="none"/>
+    <circle cx="112" cy="60" r="11" fill="#8A50DE" stroke="none"/>
+    <circle cx="60" cy="110" r="11" fill="#8A50DE" stroke="none"/>
+    <circle cx="60" cy="60" r="10" fill="#3A63E0" stroke="none"/>
+  </g>
+</svg>
