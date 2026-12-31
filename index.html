@@ -185,13 +185,14 @@
   html[dir="rtl"] .card .go::after{content:"←"}
 
   /* work cards */
-  .work{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
-  @media(max-width:980px){ .work{grid-template-columns:1fr} }
+  .work{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
+  @media(max-width:1099px){ .work{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media(max-width:699px){ .work{grid-template-columns:1fr} }
   .wcard{background:linear-gradient(180deg,var(--card),var(--bg2)); border:1px solid var(--line);
     border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; transition:.2s; box-shadow:var(--shadow)}
-  .wcard:hover{transform:translateY(-3px); border-color:var(--brand-border)}
+  @media(prefers-reduced-motion:no-preference){ .wcard:hover{transform:translateY(-3px); border-color:var(--brand-border)} }
   .wcard .thumb{aspect-ratio:16/10; overflow:hidden; background:#0a0f22; border-bottom:1px solid var(--line)}
-  .wcard .thumb img{width:100%; height:100%; object-fit:contain; background:#0a0f22; display:block}
+  .wcard .thumb img{width:100%; height:100%; object-fit:cover; object-position:top center; background:#0a0f22; display:block}
   .wcard .body{padding:20px; display:flex; flex-direction:column; flex:1}
   .wcard h3{margin:0 0 6px; font-size:18px}
   .wcard .sub{color:var(--brand-ink); font-size:13px; margin-bottom:10px; font-weight:600}
@@ -325,7 +326,7 @@
       <div class="work">
 
         <article class="wcard">
-          <div class="thumb"><img src="assets/img/work-boxing.png" alt="Khaleghi Boxing Academy" loading="lazy"></div>
+          <div class="thumb"><img src="assets/img/work-boxing.png" width="800" height="800" alt="Khaleghi Boxing Academy" loading="lazy" decoding="async"></div>
           <div class="body">
             <h3><span class="fa">آکادمی بوکس خالقی</span><span class="en">Khaleghi Boxing Academy</span></h3>
             <div class="sub"><span class="fa">جنگو · دوقلوی دیجیتال · دستیار محلی</span><span class="en">Django · Digital twin · Local AI</span></div>
@@ -339,7 +340,7 @@
         </article>
 
         <article class="wcard">
-          <div class="thumb"><img src="assets/img/work-mobile-shop.png" alt="Mobile shop WooCommerce" loading="lazy"></div>
+          <div class="thumb"><img src="assets/img/work-mobile-shop.png" width="800" height="800" alt="Mobile shop WooCommerce" loading="lazy" decoding="async"></div>
           <div class="body">
             <h3><span class="fa">فروشگاه لوازم جانبی موبایل</span><span class="en">Mobile accessories store</span></h3>
             <div class="sub"><span class="fa">وردپرس · ووکامرس · قالب فرزند آسترا</span><span class="en">WordPress · WooCommerce · Astra child theme</span></div>
@@ -353,7 +354,7 @@
         </article>
 
         <article class="wcard">
-          <div class="thumb"><img src="assets/img/work-salon.png" alt="Rose Gold Beauty salon" loading="lazy"></div>
+          <div class="thumb"><img src="assets/img/work-salon.png" width="800" height="800" alt="Rose Gold Beauty salon" loading="lazy" decoding="async"></div>
           <div class="body">
             <h3><span class="fa">سالن زیبایی رزگلد بیوتی</span><span class="en">Rose Gold Beauty salon</span></h3>
             <div class="sub"><span class="fa">وردپرس · ووکامرس · افزونهٔ Salon Core</span><span class="en">WordPress · WooCommerce · Salon Core plugin</span></div>
