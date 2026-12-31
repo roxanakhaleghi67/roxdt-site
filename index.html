@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js');</script>
 <!-- --- عنوان و توضیحات --- -->
 <title>رکسانا خالقی | RoxDT — طراحی سایت، فروشگاه اینترنتی، داشبورد داده و هوش مصنوعی</title>
 <meta name="description" content="طراحی و ساخت وب‌اپلیکیشن با جنگو و وردپرس/ووکامرس، فروشگاه اینترنتی فارسی، داشبورد داده، دستیار هوش مصنوعی و دوقلوی دیجیتال. نمونه‌کارها با دموی زنده و مخزن عمومی.">
@@ -143,7 +144,7 @@
   @media(max-width:860px){ nav.links{display:none} }
 
   /* hero */
-  .hero{padding:78px 0 40px}
+  .hero{position:relative; overflow:hidden; isolation:isolate; padding:78px 0 40px}
   .kicker{display:inline-flex; align-items:center; gap:8px; color:var(--brand-ink);
     background:var(--brand-soft); border:1px solid var(--brand-border);
     padding:6px 14px; border-radius:999px; font-size:14px; margin-bottom:22px}
@@ -233,6 +234,48 @@
   .foot a{color:var(--muted)}
   .foot a:hover{color:var(--brand-ink)}
   .foot .social{display:flex; gap:16px; flex-wrap:wrap}
+
+  /* ===== موشن (۱): بلاب‌های گرادیانی شناور ===== */
+  .blobs{position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none}
+  .blob{position:absolute; display:block; border-radius:50%; filter:blur(72px); opacity:.45; transform:translate3d(0,0,0); backface-visibility:hidden}
+  .blob.b1{width:44vmax; height:44vmax; inset-block-start:-20vmax; inset-inline-end:-14vmax; background:radial-gradient(circle at 35% 35%, #1746D1 0%, rgba(23,70,209,0) 68%)}
+  .blob.b2{width:38vmax; height:38vmax; inset-block-start:-14vmax; inset-inline-start:-16vmax; background:radial-gradient(circle at 65% 40%, #7136C9 0%, rgba(113,54,201,0) 70%)}
+  .blob.b3{width:30vmax; height:30vmax; inset-block-start:24vmax; inset-inline-start:42%; background:radial-gradient(circle at 50% 50%, #4f46e5 0%, rgba(79,70,229,0) 72%); opacity:.30}
+  @media (max-width:720px){
+    .blob{filter:blur(46px); opacity:.38}
+    .blob.b1{width:70vmax; height:70vmax}
+    .blob.b2{width:64vmax; height:64vmax}
+    .blob.b3{display:none}
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .blob{animation:blobFloat 26s var(--ease, ease-in-out) infinite alternate}
+    .blob.b2{animation-duration:34s; animation-delay:-8s}
+    .blob.b3{animation-duration:30s; animation-delay:-14s}
+    @keyframes blobFloat{from{transform:translate3d(0,0,0) scale(1)} to{transform:translate3d(0,5vmax,0) scale(1.08)}}
+  }
+
+  /* ===== موشن (۲): reveal نرم هنگام اسکرول ===== */
+  [data-reveal]{opacity:1; transform:none}
+  @media (prefers-reduced-motion: no-preference){
+    html.js [data-reveal]{opacity:0; transform:translate3d(0,18px,0);
+      transition:opacity var(--dur-slow,420ms) var(--ease,ease), transform var(--dur-slow,420ms) var(--ease,ease);
+      transition-delay:calc(var(--reveal-delay,0) * 90ms); will-change:opacity, transform}
+    html.js [data-reveal].is-in{opacity:1; transform:none}
+  }
+
+  /* ===== موشن (۳): هاور نرم کارت‌ها ===== */
+  .card, .wcard, .repo, .stat{transition:transform var(--dur,220ms) var(--ease,ease), box-shadow var(--dur,220ms) var(--ease,ease), border-color var(--dur,220ms) var(--ease,ease)}
+  @media (prefers-reduced-motion: no-preference){
+    .card:hover, .wcard:hover{transform:translate3d(0,-4px,0); box-shadow:0 22px 50px -24px rgba(23,70,209,.55)}
+    .card:hover{border-color:rgba(23,70,209,.55)}
+    .wcard:hover{border-color:rgba(113,54,201,.55)}
+    .card::after{content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(120deg, rgba(23,70,209,.10), rgba(113,54,201,.10)); opacity:0; transition:opacity var(--dur,220ms) var(--ease,ease); pointer-events:none}
+    .card:hover::after{opacity:1}
+    .wcard .thumb img{transition:transform 600ms var(--ease,ease)}
+    .wcard:hover .thumb img{transform:scale(1.03)}
+    .card .go{transition:gap var(--dur,220ms) var(--ease,ease)}
+    .card:hover .go{gap:12px}
+  }
 </style>
 </head>
 <body>
@@ -257,6 +300,11 @@
 
   <!-- HERO -->
   <section class="hero">
+    <div class="blobs" aria-hidden="true">
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="blob b3"></span>
+    </div>
     <div class="wrap">
       <span class="kicker"><span class="dot"></span>
         <span class="fa">رکسانا خالقی — توسعه‌دهنده وب و هوش مصنوعی</span>
@@ -278,35 +326,35 @@
       </div>
 
       <div class="stats">
-        <div class="stat"><b>19</b><span class="fa">مخزن عمومی</span><span class="en">public repos</span></div>
-        <div class="stat"><b>3</b><span class="fa">نمونه‌کار اصلی با دموی زنده</span><span class="en">flagship works with live demo</span></div>
-        <div class="stat"><b>11</b><span class="fa">پروژهٔ پژوهشی/داده (MIT + CI)</span><span class="en">research/data projects (MIT + CI)</span></div>
-        <div class="stat"><b>100%</b><span class="fa">فارسی و راست‌به‌چپ</span><span class="en">Persian &amp; RTL</span></div>
+        <div class="stat" data-reveal><b>19</b><span class="fa">مخزن عمومی</span><span class="en">public repos</span></div>
+        <div class="stat" data-reveal data-reveal-delay="1"><b>3</b><span class="fa">نمونه‌کار اصلی با دموی زنده</span><span class="en">flagship works with live demo</span></div>
+        <div class="stat" data-reveal data-reveal-delay="2"><b>11</b><span class="fa">پروژهٔ پژوهشی/داده (MIT + CI)</span><span class="en">research/data projects (MIT + CI)</span></div>
+        <div class="stat" data-reveal data-reveal-delay="3"><b>100%</b><span class="fa">فارسی و راست‌به‌چپ</span><span class="en">Persian &amp; RTL</span></div>
       </div>
     </div>
   </section>
 
   <!-- PRODUCTS -->
-  <section id="products">
+  <section id="products" data-reveal>
     <div class="wrap">
       <div class="shead">
         <h2><span class="fa">محصولات RoxDT</span><span class="en">RoxDT Products</span></h2>
         <p><span class="fa">سه سامانهٔ آمادهٔ ارائه، هر کدام زیر دامنهٔ اختصاصی خودشان.</span><span class="en">Three ready-to-use systems, each on its own subdomain.</span></p>
       </div>
       <div class="grid3">
-        <a class="card" href="https://b2b.roxdt.tech" target="_blank" rel="noopener">
+        <a class="card" data-reveal href="https://b2b.roxdt.tech" target="_blank" rel="noopener">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="13" y="6" width="3" height="11"/></svg></div>
           <h3><span class="fa">سایت و دموهای B2B</span><span class="en">B2B site &amp; demos</span></h3>
           <p><span class="fa">سایت دوزبانهٔ خدمات سازمانی با ۹ دموی کارکردی: سرعت سایت، اتوماسیون، CRM، فروشیار، تحلیل داده، گزارش‌ساز و دوقلوی دیجیتال سازمانی.</span><span class="en">Bilingual B2B service site with 9 working demos: site speed, automation, CRM, sales assistant, analytics, report builder and enterprise digital twin.</span></p>
           <span class="go">b2b.roxdt.tech</span>
         </a>
-        <a class="card" href="https://twin.roxdt.tech" target="_blank" rel="noopener">
+        <a class="card" data-reveal data-reveal-delay="1" href="https://twin.roxdt.tech" target="_blank" rel="noopener">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg></div>
           <h3><span class="fa">دوقلوی دیجیتال</span><span class="en">Digital twin</span></h3>
           <p><span class="fa">سامانهٔ دوقلوی دیجیتال سازمانی روی Docker (فرانت‌اند، بک‌اند FastAPI و پایگاه‌دادهٔ Postgres) برای شبیه‌سازی و پیش‌بینی.</span><span class="en">Enterprise digital twin on Docker (frontend, FastAPI backend and Postgres) for simulation and forecasting.</span></p>
           <span class="go">twin.roxdt.tech</span>
         </a>
-        <a class="card" href="https://cv.roxdt.tech" target="_blank" rel="noopener">
+        <a class="card" data-reveal data-reveal-delay="2" href="https://cv.roxdt.tech" target="_blank" rel="noopener">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></div>
           <h3><span class="fa">رزومه و نمونه‌کار فریلنسری</span><span class="en">CV &amp; freelance portfolio</span></h3>
           <p><span class="fa">رزومهٔ آنلاین، مهارت‌ها و فهرست نمونه‌کارها برای کارفرما و پلتفرم‌های فریلنسری.</span><span class="en">Online CV, skills and case-study list for clients and freelance platforms.</span></p>
@@ -317,7 +365,7 @@
   </section>
 
   <!-- WORK -->
-  <section id="work">
+  <section id="work" data-reveal>
     <div class="wrap">
       <div class="shead">
         <h2><span class="fa">نمونه‌کارهای اصلی</span><span class="en">Flagship work</span></h2>
@@ -325,7 +373,7 @@
       </div>
       <div class="work">
 
-        <article class="wcard">
+        <article class="wcard" data-reveal>
           <div class="thumb"><img src="assets/img/work-boxing.png" width="800" height="800" alt="Khaleghi Boxing Academy" loading="lazy" decoding="async"></div>
           <div class="body">
             <h3><span class="fa">آکادمی بوکس خالقی</span><span class="en">Khaleghi Boxing Academy</span></h3>
@@ -339,7 +387,7 @@
           </div>
         </article>
 
-        <article class="wcard">
+        <article class="wcard" data-reveal data-reveal-delay="1">
           <div class="thumb"><img src="assets/img/work-mobile-shop.png" width="800" height="800" alt="Mobile shop WooCommerce" loading="lazy" decoding="async"></div>
           <div class="body">
             <h3><span class="fa">فروشگاه لوازم جانبی موبایل</span><span class="en">Mobile accessories store</span></h3>
@@ -353,7 +401,7 @@
           </div>
         </article>
 
-        <article class="wcard">
+        <article class="wcard" data-reveal data-reveal-delay="2">
           <div class="thumb"><img src="assets/img/work-salon.png" width="800" height="800" alt="Rose Gold Beauty salon" loading="lazy" decoding="async"></div>
           <div class="body">
             <h3><span class="fa">سالن زیبایی رزگلد بیوتی</span><span class="en">Rose Gold Beauty salon</span></h3>
@@ -372,7 +420,7 @@
   </section>
 
   <!-- RESEARCH -->
-  <section id="research">
+  <section id="research" data-reveal>
     <div class="wrap">
       <div class="shead">
         <h2><span class="fa">پروژه‌های پژوهشی و هوش مصنوعی</span><span class="en">Research &amp; AI projects</span></h2>
@@ -388,7 +436,7 @@
   </section>
 
   <!-- STACK -->
-  <section id="stack">
+  <section id="stack" data-reveal>
     <div class="wrap">
       <div class="shead">
         <h2><span class="fa">پشتهٔ فناوری</span><span class="en">Technology stack</span></h2>
@@ -415,7 +463,7 @@
   </section>
 
   <!-- CONTACT -->
-  <section id="contact">
+  <section id="contact" data-reveal>
     <div class="wrap">
       <div class="band">
         <h2><span class="fa">همکاری می‌خواهید؟</span><span class="en">Let's work together</span></h2>
@@ -480,12 +528,37 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     {n:'locallibrary', fa:'کاتالوگ کتابخانه با Django 5', en:'Django 5 library catalogue'}
   ];
   var g=document.getElementById('repoGrid');
-  repos.forEach(function(r){
+  repos.forEach(function(r,i){
     var a=document.createElement('a');
     a.className='repo'; a.href=U+r.n; a.target='_blank'; a.rel='noopener';
+    a.setAttribute('data-reveal',''); a.setAttribute('data-reveal-delay', String(i % 6));
     a.innerHTML='<span><span class="nm">'+r.n+'</span><br><span class="ds"><span class="fa">'+r.fa+'</span><span class="en">'+r.en+'</span></span></span><span class="arrow"></span>';
     g.appendChild(a);
   });
+})();
+
+// --- motion: reveal on scroll (IntersectionObserver) ---
+(function(){
+  var els=document.querySelectorAll('[data-reveal]');
+  if(!els.length) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!('IntersectionObserver' in window)||reduce){
+    els.forEach(function(el){ el.classList.add('is-in'); });
+    return;
+  }
+  els.forEach(function(el){
+    var d=el.getAttribute('data-reveal-delay');
+    if(d) el.style.setProperty('--reveal-delay', d);
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      e.target.style.willChange='auto';
+      io.unobserve(e.target);
+    });
+  }, {rootMargin:'0px 0px -10% 0px', threshold:0.12});
+  els.forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
