@@ -276,6 +276,11 @@
     .card .go{transition:gap var(--dur,220ms) var(--ease,ease)}
     .card:hover .go{gap:12px}
   }
+
+  /* پیوندهای کارت نمونه‌های تعاملی */
+  .card .links{margin-top:14px; display:flex; gap:14px; flex-wrap:wrap}
+  .card .links a{color:var(--brand-ink); font-weight:700; font-size:14px}
+  .card .links a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -289,6 +294,7 @@
       <a href="#products"><span class="fa">محصولات</span><span class="en">Products</span></a>
       <a href="#work"><span class="fa">نمونه‌کارها</span><span class="en">Work</span></a>
       <a href="#research"><span class="fa">پروژه‌های پژوهشی</span><span class="en">Research</span></a>
+      <a href="#demos"><span class="fa">دموها</span><span class="en">Demos</span></a>
       <a href="#stack"><span class="fa">مهارت‌ها</span><span class="en">Stack</span></a>
       <a href="#contact"><span class="fa">تماس</span><span class="en">Contact</span></a>
     </nav>
@@ -326,7 +332,7 @@
       </div>
 
       <div class="stats">
-        <div class="stat" data-reveal><b>19</b><span class="fa">مخزن عمومی</span><span class="en">public repos</span></div>
+        <div class="stat" data-reveal><b>22</b><span class="fa">مخزن عمومی</span><span class="en">public repos</span></div>
         <div class="stat" data-reveal data-reveal-delay="1"><b>3</b><span class="fa">نمونه‌کار اصلی با دموی زنده</span><span class="en">flagship works with live demo</span></div>
         <div class="stat" data-reveal data-reveal-delay="2"><b>11</b><span class="fa">پروژهٔ پژوهشی/داده (MIT + CI)</span><span class="en">research/data projects (MIT + CI)</span></div>
         <div class="stat" data-reveal data-reveal-delay="3"><b>100%</b><span class="fa">فارسی و راست‌به‌چپ</span><span class="en">Persian &amp; RTL</span></div>
@@ -432,6 +438,58 @@
         project-and-task-management-dashboard · Deep-Learning-Based-Forex-Trading-Bot-with-Model-Voting-Strategy · My-AI · Skin-Disease-Detection · emotion_voice_app- · speech_text_app · language_assistant_app · ai_content_creator · Smart-Daily-Planner · Job-Matching-via-Personality · locallibrary
         </p>
       </noscript>
+    </div>
+  </section>
+
+  <!-- DEMOS -->
+  <section id="demos" data-reveal>
+    <div class="wrap">
+      <div class="shead">
+        <h2><span class="fa">نمونه‌های تعاملی</span><span class="en">Interactive demos</span></h2>
+        <p><span class="fa">پنج اپ کوچک که همین حالا در مرورگر اجرا می‌شوند؛ هر کدام مخزن عمومی و دموی زنده دارند، بدون نصب و بدون کلید.</span><span class="en">Five small apps that run right in the browser; each has a public repo and a live demo, no install and no key.</span></p>
+      </div>
+      <div class="grid3">
+        <div class="card" data-reveal>
+          <h3><span class="fa">Polaris — موتور معاملاتی ANN</span><span class="en">Polaris — ANN trading engine</span></h3>
+          <p><span class="fa">موتور متاتریدر ۵ با BiGRU و توجه چندسره، ترکیب وزنی و اجرای ریسک‌آگاه. نمونهٔ پژوهشی، نه توصیهٔ مالی.</span><span class="en">MetaTrader 5 engine with BiGRU + multi-head attention, weighted ensemble and risk-aware execution. Research prototype, not financial advice.</span></p>
+          <div class="links">
+            <a href="https://github.com/roxanakhaleghi67/polaris" target="_blank" rel="noopener"><span class="fa">مخزن</span><span class="en">Repo</span></a>
+            <a href="https://roxanakhaleghi67.github.io/polaris/" target="_blank" rel="noopener"><span class="fa">دموی زنده</span><span class="en">Live demo</span></a>
+          </div>
+        </div>
+        <div class="card" data-reveal data-reveal-delay="1">
+          <h3><span class="fa">دستیار کسب‌وکار — LangGraph</span><span class="en">Business agent — LangGraph</span></h3>
+          <p><span class="fa">دستیار چندعاملی روی گراف حالت: استعلام قیمت، خلاصهٔ سرنخ، پیش‌نویس ایمیل و پاسخ سیاست.</span><span class="en">Multi-agent assistant on a state graph: quotes, lead summaries, email drafts and policy answers.</span></p>
+          <div class="links">
+            <a href="https://github.com/roxanakhaleghi67/business-agent-langgraph" target="_blank" rel="noopener"><span class="fa">مخزن</span><span class="en">Repo</span></a>
+            <a href="https://roxanakhaleghi67.github.io/business-agent-langgraph/" target="_blank" rel="noopener"><span class="fa">دموی زنده</span><span class="en">Live demo</span></a>
+          </div>
+        </div>
+        <div class="card" data-reveal data-reveal-delay="2">
+          <h3><span class="fa">دستیار هوش مصنوعی (آفلاین)</span><span class="en">AI assistant (offline)</span></h3>
+          <p><span class="fa">دستیار شخصی کاملاً آفلاین: تشخیص قصد، ماشین‌حساب ایمن، تبدیل واحد، یادداشت و خلاصه؛ بدون کلید و اینترنت.</span><span class="en">Fully offline personal assistant: intents, safe calculator, unit converter, notes and summaries; no key or network.</span></p>
+          <div class="links">
+            <a href="https://github.com/roxanakhaleghi67/AI-Assistant" target="_blank" rel="noopener"><span class="fa">مخزن</span><span class="en">Repo</span></a>
+            <a href="https://roxanakhaleghi67.github.io/AI-Assistant/" target="_blank" rel="noopener"><span class="fa">دموی زنده</span><span class="en">Live demo</span></a>
+          </div>
+        </div>
+        <div class="card" data-reveal>
+          <h3><span class="fa">هوش موبایل — PWA آفلاین</span><span class="en">AI Mobile — offline PWA</span></h3>
+          <p><span class="fa">PWA نصب‌شدنی با چهار ابزار در مرورگر: احساس، کلیدواژه، لحن و تولید متن مارکوف.</span><span class="en">Installable PWA with four in-browser tools: sentiment, keywords, tone and a Markov generator.</span></p>
+          <div class="links">
+            <a href="https://github.com/roxanakhaleghi67/AI-Mobile-Projects" target="_blank" rel="noopener"><span class="fa">مخزن</span><span class="en">Repo</span></a>
+            <a href="https://roxanakhaleghi67.github.io/AI-Mobile-Projects/" target="_blank" rel="noopener"><span class="fa">دموی زنده</span><span class="en">Live demo</span></a>
+          </div>
+        </div>
+        <div class="card" data-reveal data-reveal-delay="1">
+          <h3><span class="fa">تختهٔ کار جنگو ۵</span><span class="en">Django 5 TaskBoard</span></h3>
+          <p><span class="fa">پروژهٔ کامل جنگو: تختهٔ کانبان فارسی و راست‌به‌چپ با قالب سمت‌سرور، API جیسون و تست.</span><span class="en">Complete Django project: Persian RTL kanban board with server-rendered templates, a JSON API and tests.</span></p>
+          <div class="links">
+            <a href="https://github.com/roxanakhaleghi67/django-" target="_blank" rel="noopener"><span class="fa">مخزن</span><span class="en">Repo</span></a>
+            <a href="https://roxanakhaleghi67.github.io/django-/" target="_blank" rel="noopener"><span class="fa">دموی زنده</span><span class="en">Live demo</span></a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
