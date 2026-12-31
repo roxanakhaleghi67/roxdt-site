@@ -1,0 +1,74 @@
+/* ============================================================
+   RoxDT Design Tokens — v1  (پالت رسمی برند)
+   رنگ برند: #1746D1 → #7136C9  ·  متن تیره در تم روشن: #10264B
+   مصرف: <link rel="stylesheet" href="assets/tokens.css">
+   توجه: سایت تیره است؛ برای متن/لینک روی زمینهٔ تیره از تینت‌های
+   خوانا (--brand-ink) استفاده می‌شود تا کنتراست ≥ ۴.۵ بماند.
+   ============================================================ */
+:root{
+  /* --- برند (رسمی) --- */
+  --brand:#1746D1;
+  --brand-2:#7136C9;
+  --brand2:var(--brand-2);        /* سازگاری با نام قدیمی سایت */
+  --brand-ink:#7C9BFF;            /* تینت خوانا برای متن/لینک روی تیره */
+  --brand-ink-2:#B49CFF;
+  --brand2-ink:#B49CFF;
+  --brand-on:#ffffff;             /* متن روی پرشدگیِ برند */
+  --brand-soft:rgba(124,155,255,.12);
+  --brand-soft-2:rgba(180,156,255,.14);
+  --brand-border:rgba(124,155,255,.28);
+  --grad:linear-gradient(120deg,#1746D1,#7136C9);      /* پرشدگی */
+  --grad-ink:linear-gradient(120deg,#7C9BFF,#B49CFF);  /* متن گرادیانی */
+
+  /* --- تم روشن (برای مصرف‌کننده‌های روشن) --- */
+  --brand-text-light:#10264B;
+
+  /* --- فوکوس --- */
+  --focus:#9BB2FF;
+  --focus-ring:0 0 0 3px rgba(155,178,255,.50);
+
+  /* --- تایپوگرافی --- */
+  --font-fa:"Vazirmatn","IRANSansX","IRANSans",Tahoma,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --lh-base:1.8;
+  --lh-latin:1.65;
+
+  /* --- فاصله‌گذاری (پایهٔ ۴px) --- */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px;
+  --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px; --sp-16:64px;
+
+  /* --- شعاع گوشه --- */
+  --r-sm:10px; --r-md:14px; --r-lg:18px; --r-pill:999px;
+
+  /* --- حرکت --- */
+  --dur-fast:150ms; --dur:220ms; --dur-slow:420ms;
+  --ease:cubic-bezier(.2,.7,.3,1);
+
+  /* --- هدف لمسی --- */
+  --tap:44px;
+}
+
+/* حلقهٔ فوکوس برای کیبورد روی همهٔ عناصر تعاملی */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:3px solid var(--focus);
+  outline-offset:2px;
+  border-radius:var(--r-sm);
+}
+
+/* پیوند «پرش به محتوا» */
+.skip-link{
+  position:fixed; inset-inline-start:16px; top:-64px; z-index:100;
+  background:#131a33; color:#e9ecf6; border:1px solid rgba(255,255,255,.16);
+  padding:10px 16px; border-radius:var(--r-sm); box-shadow:0 12px 34px rgba(0,0,0,.55);
+  transition:top var(--dur) var(--ease); text-decoration:none;
+}
+.skip-link:focus{ top:16px; }
+
+/* احترام به کاهش حرکت */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
